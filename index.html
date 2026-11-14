@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubblestrap</title>
+    <meta name="description" content="Bubblestrap is a lightweight, customizable Roblox bootstrapper">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bubblestrap">
+    <meta property="og:description" content="Bubblestrap is a Roblox bootstrapper with extra features and easier customization.">
+    <meta property="og:image" content="assets/icons/tabicon.png">
+
+
+    <link rel="icon" type="image/png" href="assets/icons/tabicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/overlay.css">
+</head>
+
+<body>
+    <div id="join-overlay">
+        <div class="loader"></div>
+        <p id="join-status">Preparing to join...</p>
+        <p class="overlay-sub">Launching via Bubblestrap Protocol</p>
+        <a id="manualJoinButton" class="btn" href="#">
+            Click if not redirected
+        </a>
+    </div>
+
+    <main id="main-site">
+
+        <div class="social-header">
+            <a href="https://discord.gg/VTKQCSwPvU" target="_blank" rel="noopener noreferrer" aria-label="Discord">
+                <span class="icon icon-discord" aria-hidden="true"></span>
+            </a>
+            <a href="https://github.com/ItzBloxxy/Bubblestrap" target="_blank" rel="noopener noreferrer"
+                aria-label="GitHub">
+                <span class="icon icon-github" aria-hidden="true"></span>
+            </a>
+        </div>
+
+        <nav>
+            <ul>
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#features">Features</a></li>
+            </ul>
+        </nav>
+
+        <section id="home" class="hero">
+            <h1 class="reveal">
+                <img src="assets/temp_test.webp" alt="Bubblestrap" class="hero-banner">
+            </h1>
+            <p class="reveal">
+                Bubblestrap is a Roblox bootstrapper that adds extra features and makes customizing Roblox easier.
+            </p>
+
+            <div class="reveal">
+                <a id="download-latest" class="btn"
+                    href="https://github.com/ItzBloxxy/Bubblestrap/releases/latest/download/Bubblestrap.exe">
+                    <span class="icon icon-download btn-icon" aria-hidden="true"></span>
+                    <span>Download Bubblestrap <span id="download-version"></span></span>
+                </a>
+            </div>
+        </section>
+
+        <section id="features">
+            <h2 class="reveal">🫧 Top Features</h2>
+
+            <ul class="features-grid reveal">
+                <li>Fully customizable Discord Rich Presence</li>
+                <li>Multi-instance support</li>
+                <li>Detailed server information (Thanks to RoValra!)</li>
+                <li>Auto-launch integrations (launch other programs with Roblox)</li>
+                <li>Memory trimmer</li>
+                <li>Background updates and auto-update</li>
+                <li>Channel changer, skip updates, and previous version installs</li>
+                <li>Custom fonts, emojis, sounds, icons, and cursors</li>
+                <li>Global settings editor and framerate cap unlocking</li>
+                <li>FastFlag Manager</li>
+                <li>Bubblestrap game invite links</li>
+                <li>Full translations</li>
+                <li>Window manipulation</li>
+                <li>... Much more! install Bubblestrap to find out!</li>
+            </ul>
+        </section>
+
+        <div class="bottom-bar">
+            ©2026 Designed by ItzBlxxy.
+        </div>
+    </main>
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
