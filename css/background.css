@@ -1,0 +1,115 @@
+/* Background styles */
+
+.background-bubbles {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    contain: strict;
+}
+
+.background-bubbles span {
+    position: absolute;
+    left: var(--base-x);
+    top: var(--base-y);
+    width: var(--bubble-size);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgba(97, 197, 252, 0.045);
+    will-change: transform;
+    animation: bubble-orbit var(--float-time) linear var(--float-delay) infinite;
+}
+
+.background-bubbles span:nth-child(even) {
+    background: rgba(180, 147, 235, 0.04);
+}
+
+.background-bubbles span:nth-child(1) {
+    --bubble-size: clamp(80px, 10vw, 140px);
+    --base-x: 70%;
+    --base-y: 15%;
+    --orbit: clamp(20px, 4vw, 70px);
+    --float-time: 22s;
+    --float-delay: -8s;
+}
+
+.background-bubbles span:nth-child(2) {
+    --bubble-size: 56px;
+    --base-x: 10%;
+    --base-y: 42%;
+    --orbit: clamp(16px, 3vw, 48px);
+    --float-time: 26s;
+    --float-delay: -19s;
+}
+
+.background-bubbles span:nth-child(3) {
+    --bubble-size: 38px;
+    --base-x: 62%;
+    --base-y: 56%;
+    --orbit: clamp(18px, 4vw, 60px);
+    --float-time: 20s;
+    --float-delay: -6s;
+}
+
+.background-bubbles span:nth-child(4) {
+    --bubble-size: clamp(64px, 8vw, 104px);
+    --base-x: 75%;
+    --base-y: 72%;
+    --orbit: clamp(18px, 3vw, 54px);
+    --float-time: 28s;
+    --float-delay: -23s;
+}
+
+.background-bubbles span:nth-child(5) {
+    --bubble-size: 42px;
+    --base-x: 24%;
+    --base-y: 76%;
+    --orbit: clamp(16px, 3vw, 48px);
+    --float-time: 24s;
+    --float-delay: -12s;
+}
+
+.background-bubbles.is-paused span {
+    animation-play-state: paused;
+}
+
+@media (max-width: 768px) {
+    .background-bubbles span:nth-child(3) {
+        display: none;
+    }
+
+    .background-bubbles span:nth-child(5) {
+        display: none;
+    }
+
+    .background-bubbles span:nth-child(1) {
+        --bubble-size: 72px;
+        --base-x: 62%;
+    }
+
+    .background-bubbles span:nth-child(4) {
+        --bubble-size: 56px;
+        --base-x: 65%;
+    }
+
+    .background-bubbles span:nth-child(2) {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .background-bubbles span {
+        animation: none;
+    }
+}
+
+@keyframes bubble-orbit {
+    from {
+        transform: rotate(0deg) translateX(var(--orbit));
+    }
+
+    to {
+        transform: rotate(360deg) translateX(var(--orbit));
+    }
+}

@@ -37,3 +37,15 @@
         border-top-color: var(--primary-accent);
     }
 }
+
+.join-back {
+    margin-top: 20px;
+    color: #b7dcf4;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.join-back:focus-visible {
+    outline: 2px solid #d5deeb;
+    outline-offset: 4px;
+}

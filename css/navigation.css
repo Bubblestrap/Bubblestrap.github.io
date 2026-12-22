@@ -1,0 +1,319 @@
+/* Navigation styles */
+
+body:has(.sidebar[open]) .sidebar-toggle {
+    visibility: hidden;
+}
+
+.sidebar-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    transition: background 180ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    position: fixed;
+    top: 20px;
+    left: 24px;
+    z-index: 100;
+    width: 48px;
+    height: 48px;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+}
+
+.sidebar-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #fff;
+    cursor: pointer;
+    border: 1px solid var(--glass-border);
+    border-radius: 50%;
+    transition: background 180ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-toggle .ui-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.sidebar-toggle:active {
+    transform: scale(0.94);
+}
+
+.sidebar-close:active {
+    transform: scale(0.94);
+}
+
+.sidebar-toggle:focus-visible {
+    outline: 2px solid #d5deeb;
+    outline-offset: 3px;
+}
+
+.sidebar-close:focus-visible {
+    outline: 2px solid #d5deeb;
+    outline-offset: 3px;
+}
+
+.sidebar-nav a:focus-visible {
+    outline: 2px solid #d5deeb;
+    outline-offset: 3px;
+}
+
+.sidebar {
+    position: fixed;
+    z-index: 120;
+    inset: 20px auto auto 24px;
+    width: min(360px, calc(100vw - 32px));
+    height: calc(100dvh - 40px);
+    max-width: none;
+    max-height: calc(100dvh - 40px);
+    margin: 0;
+    padding: 22px 18px 26px;
+    overflow-y: auto;
+    color: #fff;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid var(--glass-border);
+    border-radius: 30px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.24);
+    clip-path: inset(0 round 30px);
+    transition: clip-path 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.sidebar[open] {
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar.is-opening {
+    clip-path: inset(0 calc(100% - 48px) calc(100% - 48px) 0 round 24px);
+    transition: none;
+}
+
+.sidebar.is-closing {
+    clip-path: inset(0 calc(100% - 48px) calc(100% - 48px) 0 round 24px);
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.sidebar::backdrop {
+    background: transparent;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-left: 16px;
+    margin-bottom: 18px;
+}
+
+.sidebar-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.sidebar-header h2 img {
+    flex-shrink: 0;
+    object-fit: contain;
+}
+
+.sidebar-close .ui-icon {
+    width: 22px;
+    height: 22px;
+}
+
+.sidebar-label {
+    margin: 20px 18px 12px;
+    color: #b7bcc7;
+    font-size: 0.9rem;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+}
+
+.sidebar-nav .sidebar-label:nth-of-type(2) {
+    margin-top: auto;
+    padding-top: 40px;
+}
+
+.sidebar-nav ul {
+    display: grid;
+    gap: 4px;
+    list-style: none;
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 52px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    color: #e7e9ef;
+    font-size: 1rem;
+    font-weight: 600;
+    position: relative;
+    isolation: isolate;
+    background: transparent;
+    touch-action: manipulation;
+    transition: color 180ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-nav a[aria-current] {
+    color: #fff;
+}
+
+.ui-icon {
+    display: block;
+    flex-shrink: 0;
+    shape-rendering: geometricPrecision;
+}
+
+.nav-icon {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    opacity: 0.9;
+}
+
+.sidebar-nav a[aria-current] .nav-icon {
+    opacity: 1;
+}
+
+#sidebar-title:focus {
+    outline: none;
+}
+
+/* Each row fades its own highlight; no indicator travels between links. */
+.sidebar-nav a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: rgba(255, 255, 255, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 180ms ease-out;
+}
+
+.sidebar-nav a[aria-current]::before {
+    opacity: 0.8;
+}
+
+.sidebar-nav a:focus-visible::before {
+    opacity: 1;
+}
+
+.sidebar-nav a:active {
+    transform: scale(0.99);
+    transition-duration: 90ms;
+}
+
+.sidebar-nav a:active::before {
+    opacity: 1;
+    transition-duration: 90ms;
+}
+
+.sidebar-nav a span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .sidebar-toggle:hover,
+    .sidebar-close:hover {
+        background: rgba(255, 255, 255, 0.13);
+    }
+
+    .sidebar-nav a:hover {
+        color: #fff;
+    }
+
+    .sidebar-nav a:hover::before {
+        opacity: 0.55;
+    }
+
+    .sidebar-nav a[aria-current]:hover::before,
+    .sidebar-nav a:focus-visible::before,
+    .sidebar-nav a:active::before {
+        opacity: 1;
+    }
+}
+
+@media (pointer: coarse) {
+    .sidebar-nav a {
+        min-height: 56px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar-toggle {
+        top: 16px;
+        left: 16px;
+    }
+
+    .sidebar {
+        inset: 16px auto auto 16px;
+        height: calc(100dvh - 32px);
+        max-height: calc(100dvh - 32px);
+        box-shadow: none;
+    }
+}
+
+/*
+ * Phones and tablets: no live blur.
+ * backdrop-filter re-blurs everything behind the panel on every frame
+ * of the open/close animation, which is what made the sidebar stutter.
+ * A nearly solid background looks almost the same over this dark page.
+ */
+@media (max-width: 768px), (pointer: coarse) {
+    .sidebar {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgba(26, 29, 38, 0.97);
+        contain: layout paint;
+    }
+
+    .sidebar-toggle {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        background: rgba(30, 33, 42, 0.92);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar,
+    .sidebar.is-closing,
+    .sidebar-toggle,
+    .sidebar-close,
+    .sidebar-nav a,
+    .sidebar-nav a::before {
+        transition: none;
+    }
+
+    .sidebar-toggle:active,
+    .sidebar-close:active,
+    .sidebar-nav a:active {
+        transform: none;
+    }
+}

@@ -1,0 +1,4 @@
+Discord and GitHub geometry: Bootstrap Icons (MIT).
+https://github.com/twbs/icons/blob/main/icons/discord.svg
+https://github.com/twbs/icons/blob/main/icons/github.svg
+See BOOTSTRAP-ICONS-LICENSE.txt. Brand marks are subject to their owners trademark guidelines.

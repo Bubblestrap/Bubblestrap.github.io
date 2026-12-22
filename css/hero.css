@@ -1,0 +1,164 @@
+/* Hero styles */
+
+.hero {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 80px);
+    width: 100%;
+    max-width: 1600px;
+    min-height: min(720px, 100svh);
+    margin: 0 auto;
+    padding: 100px clamp(24px, 6vw, 100px) 32px;
+    text-align: left;
+}
+
+.hero-copy {
+    min-width: 0;
+}
+
+.hero-banner {
+    display: block;
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+}
+
+.hero-copy > p {
+    max-width: 520px;
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #aeb8c9;
+    margin-top: 28px;
+}
+
+.btn {
+    margin-top: 35px;
+    padding: 15px 40px;
+    background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+    color: var(--bg-main);
+    border-radius: 50px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    transition: filter 0.2s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.download-glyph {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.github-stats {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    margin-top: 22px;
+    color: #aeb8c9;
+    font-size: 0.9rem;
+    font-family: inherit;
+    font-weight: 400;
+}
+
+.stat-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.stat-icon {
+    display: block;
+    flex-shrink: 0;
+    margin-right: 2px;
+}
+
+#github-stars {
+    color: #dce3ee;
+    font: inherit;
+    min-width: 1ch;
+}
+
+#github-downloads {
+    color: #dce3ee;
+    font: inherit;
+    min-width: 1ch;
+}
+
+.app-preview {
+    min-width: 0;
+    width: 100%;
+    margin: 0;
+    scroll-margin-top: 100px;
+}
+
+.app-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 14px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.2);
+}
+
+#download-latest {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+}
+
+.github-stats span {
+    font-family: inherit;
+    font-weight: 400;
+}
+
+@media (hover: hover) {
+    .btn:hover {
+        filter: brightness(1.14);
+    }
+}
+
+@media (max-width: 980px) {
+    .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        max-width: 760px;
+        padding: 88px 24px 32px;
+        gap: 48px;
+    }
+
+    .hero-banner {
+        max-width: 440px;
+    }
+
+    .hero-copy > p {
+        font-size: 1rem;
+        margin-top: 24px;
+    }
+}
+
+@media (max-width: 768px) {
+    .btn {
+        padding: 12px 24px;
+        font-size: 0.9rem;
+        gap: 8px;
+        margin-top: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .btn {
+        transition: none;
+    }
+}
+
+.system-requirements {
+    display: block;
+    margin-top: 12px;
+    color: #aeb8c9;
+    font-size: 0.875rem;
+}

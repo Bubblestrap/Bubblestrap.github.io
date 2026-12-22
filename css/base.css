@@ -1,9 +1,16 @@
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("../assets/fonts/inter-latin-700-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:800;font-display:swap;src:url("../assets/fonts/inter-latin-800-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
 :root {
     --bg-main: #0B0F1A;
     --primary-accent: #61C5FC;
     --secondary-accent: #C895FC;
+    --glass-bg: rgba(40, 42, 48, 0.64);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --glass-blur: blur(24px) saturate(130%);
 }
-
 
 * {
     margin: 0;
@@ -11,15 +18,16 @@
     box-sizing: border-box;
 }
 
-
 a {
     text-decoration: none;
 }
 
 html {
+    scrollbar-gutter: stable;
     scroll-padding-top: 90px;
 }
 
+/* Smooth page scrolling; sidebar selection is managed separately. */
 @media (prefers-reduced-motion: no-preference) {
     html {
         scroll-behavior: smooth;
@@ -31,60 +39,13 @@ body {
     background: var(--bg-main);
     color: #fff;
     overflow-x: hidden;
+    isolation: isolate;
     line-height: 1.5;
 }
 
-.icon {
-    display: inline-block;
-    background-color: currentColor;
-    flex-shrink: 0;
-    -webkit-mask: no-repeat center / contain;
-    mask: no-repeat center / contain;
-}
-
-.icon-discord {
-    width: 27px;
-    height: 22px;
-    -webkit-mask-image: url("../assets/icons/discord.svg");
-    mask-image: url("../assets/icons/discord.svg");
-}
-
-.icon-github {
-    width: 22px;
-    height: 22px;
-    -webkit-mask-image: url("../assets/icons/github.svg");
-    mask-image: url("../assets/icons/github.svg");
-}
-
-.icon-download {
-    width: 18px;
-    height: 18px;
-    -webkit-mask-image: url("../assets/icons/download.svg");
-    mask-image: url("../assets/icons/download.svg");
-}
-
-.reveal {
-    opacity: 0;
-    transform: translateY(20px);
-    transition: transform 0.6s ease-out, opacity 0.6s ease-out;
-}
-
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-.social-header a:focus-visible,
 nav ul li a:focus-visible,
 .btn:focus-visible {
-    outline: 2px solid var(--primary-accent);
+    outline: 2px solid #d5deeb;
     outline-offset: 2px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .reveal, .reveal.active {
-        transition: none;
-        opacity: 1;
-        transform: none;
-    }
-}
