@@ -1,5 +1,3 @@
-/* Navigation styles */
-
 body:has(.sidebar[open]) .sidebar-toggle {
     visibility: hidden;
 }
