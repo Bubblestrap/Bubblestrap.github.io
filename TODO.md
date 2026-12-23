@@ -1,4 +1,0 @@
-- maybe add something on the left, maybe a sidebar? where you can report bugs, and other stuff idk? faq too?
-- remove the footer grid, done
-- make a new animation for .btn, done
-- make the download svg have an animation on click , done

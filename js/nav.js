@@ -49,7 +49,7 @@ function closeSidebar(focusTarget = toggle) {
 
     sidebar.classList.add('is-closing');
     // Fallback if a transition is interrupted or transitionend is unavailable.
-    closeTimer = setTimeout(finishClose, 350);
+    closeTimer = setTimeout(finishClose, 400);
 }
 
 function openSidebar() {
