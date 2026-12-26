@@ -293,30 +293,15 @@ body:has(.sidebar[open]) .sidebar-toggle {
     }
 }
 
-.sidebar-toggle .ui-icon {
-    transition: opacity 0.2s ease;
-}
-
-.sidebar-close .ui-icon {
-    transition: opacity 0.25s ease 0.15s;
-}
-
-.sidebar.is-closing .sidebar-close .ui-icon {
-    transition: opacity 0.1s ease;
-}
-
-body:has(.sidebar[open]) .sidebar-toggle .ui-icon,
-.sidebar.is-opening .sidebar-close .ui-icon,
-.sidebar.is-closing .sidebar-close .ui-icon {
-    opacity: 0;
-}
-
 .sidebar-header h2 img {
     transition: opacity 0.15s ease;
 }
 
-.sidebar.is-opening h2 img,
-.sidebar.is-closing h2 img {
+.sidebar-toggle .ui-icon {
+    transition: opacity 0.2s ease;
+}
+
+body:has(.sidebar[open]) .sidebar-toggle .ui-icon {
     opacity: 0;
 }
 
@@ -330,9 +315,6 @@ body:has(.sidebar[open]) .sidebar-toggle .ui-icon,
     .sidebar-toggle .ui-icon,
     .sidebar-close .ui-icon,
     .sidebar.is-closing .sidebar-close .ui-icon,
-    .sidebar-header h2 img {
-        transition: none;
-    }
 
     .sidebar-toggle:active,
     .sidebar-close:active,
